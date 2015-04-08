@@ -344,15 +344,15 @@ Device will reboot with factory settings, you will have to login using telnet an
 
 Later packages can be installed one by one or few at a time. You are most likely to get space issues on WR740N. Enable commands are similar
 
-
+The information in step 12 is mostly taken from[2],[4]. 
 12-Configuring TP-LINK WR1043ND v2.1 as OpenFlow switch on OpenWRT 
 ----------------------------------------------------------
-In my other post I provided details of compiling custom firmware for TP-LINK WR1043ND v2.1 to configure it as openflow enabled switch. In this post I detail the complete configurations to enable it as openflow enabled switch.
+Until now, I provided details of compiling custom firmware for TP-LINK WR1043ND v2.1 to configure it as OpenFlow enabled switch. In this post I detail the complete configurations to enable it as OpenFlow enabled switch.
 
-In my next post I will detail another configuration set along with openvswitch configuration details.
+In my next post I will detail another configuration set along with OpenVSwitch configuration details.
+
 vim /etc/config/network
-
-
+-----------------------
 config interface 'loopback'                    
         option ifname 'lo'         
         option proto 'static'         

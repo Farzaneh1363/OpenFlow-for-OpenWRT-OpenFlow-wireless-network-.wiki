@@ -1,6 +1,9 @@
-Welcome to the OpenFlow-for-OpenWRT-OpenFlow-wireless-network- wiki!
+Welcome to the OpenFlow-for-OpenWRT-(OpenFlow-wireless-network)- wiki!
+----------------------------------------------------------------------
 OpenFlow for OpenWRT
+
 Compiling custom firmware for wireless router with OpenWRT (Barrier Breaker from trunk) and OpenFlow 
+
 Environment: Ubuntu 14.04 with 2.0 TB HD and 7.7 GiB RAM Intel® Core™ i7-2600K CPU @ 3.40GHz × 8  
 Hardware: TP-LINK TL-WR1043ND v2.1
 

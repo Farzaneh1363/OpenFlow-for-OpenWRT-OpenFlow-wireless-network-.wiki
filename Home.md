@@ -526,7 +526,10 @@ Then the wireless light should be Blinking and you can see the SSID of the wirel
 References:
 -------------
 [1]http://vishalshahane.blogspot.com.au/2014/04/compiling-custom-firmware-for-wireless.html
+
 [2]http://vishalshahane.blogspot.com.au/2014/04/configuring-tp-link-wr1043nd-v21-as.html
+
 [3]https://www.youtube.com/watch?v=Bcu90aQGvqk
+
 [4]http://archive.openflow.org/wk/index.php/Pantou_:_OpenFlow_1.0_for_OpenWRT
  

@@ -9,7 +9,7 @@ Hardware: TP-LINK TL-WR1043ND v2.1
 
 In this post I want to show how we can test Wireless Openflow using TP-LINK TL-WR1043ND v2.1. First of all we need to install OS (or firmware) which can run OpenFlow on our device (TP-LINK TL-WR1043ND v2.1). So we need to generate this OS in advance on our PC and then install it on our device. 
 
-These steps are taken from[1].
+These steps are taken from[1] with some changes in some steps.
 
 We will follow the following steps to generate the firmware(OS) on our PC:
 -------------------------------------------------------------------------
@@ -195,55 +195,79 @@ sysupgrade -v openwrt-ar71xx-generic-tl-wr1043nd-v2-squashfs-sysupgrade.bin
 You can notice below, now latest version of Bleeding Edge is installed:
 
 BSystem:~$ ssh root@192.168.1.1 
+
 root@192.168.1.1's password: 
 
 BusyBox v1.22.1 (2015-02-27 16:47:45 AEST) built-in shell (ash) 
+
 Enter 'help' for a list of built-in commands. 
+
   _______                     ________        __ 
+
  |       |.-----.-----.-----.|  |  |  |.----.|  |_ 
+
  |   -   ||  _  |  -__|     ||  |  |  ||   _||   _| 
+
  |_______||   __|_____|__|__||________||__|  |____| 
+
           |__| W I R E L E S S   F R E E D O M 
+
  ----------------------------------------------------- 
+
  CHAOS CALMER (Bleeding Edge, r44549) 
+
  ----------------------------------------------------- 
+
   * 1 1/2 oz Gin            Shake with a glassful 
   * 1/4 oz Triple Sec       of broken ice and pour 
   * 3/4 oz Lime Juice       unstrained into a goblet. 
   * 1 1/2 oz Orange Juice 
   * 1 tsp. Grenadine Syrup 
+
  ----------------------------------------------------- 
+
 root@OpenWrt:~# 
 
 One other check you can do verify if you custom firmware is installed successfully is to verify difference between packages installed in steps 9 & 10. By using 'opkg list' command.
 
 11. Install required packages manually
-
+-----------------------------------------
 If TC was not installed before:
+
 Download TC from the package folder in (generic/  OR  mikrotik/ )of this website :
+
 https://downloads.openwrt.org/snapshots/trunk/ar71xx/
+
 Look for something like “tc_3.19.0-1_ar71xx.ipk” then:
 
 On desktop- scp ./tc_3.11.0-1_ar71xx.ipk root@192.168.1.1:/tmp/offline-packages
+
 On router- opkg install ./tc_3.11.0-1_ar71xx.ipk
 
 Create link for TC as follows, it's needed because openflow package won't start without TC.
 
 cd /sbin
+
 ln -s /usr/sbin/tc
 
 Also create functions.sh link in /etc as below:
 
 cd /etc
+
 ln -s /lib/functions.sh
 
 Reboot the router to verify if openflow running normally. It should be running ofprotocol and ofdatapath processes.
+
 To check: ps | grep of
 
 At least of protocol service should be running if network config and controller address is not correct.
+
 root@OpenWrt:~# ps | grep of 
+
     3 root         0 SW   [ksoftirqd/0] 
+
   938 root      1016 S    ofprotocol tcp:127.0.0.1:6634 tcp:192.168.1.10:6633 
+
  1086 root      1356 S    grep of 
 
 For trunk version LUCI is not included in distribution by default. You can use "opkg install  luci" command to install it.
@@ -255,38 +279,61 @@ On router:
 mkdir /tmp/offline-packages
 
 On desktop:
+
 mkdir ~/offline-packages
 
 And download below packages:
 
 libiwinfo-lua_35_ar71xx.ipk
+
 liblua_5.1.5-1_ar71xx.ipk
+
 libubus-lua_2014-02-23-334c38918063b5ece164624e20490021b2bff38a_ar71xx.ipk
+
 libuci-lua_2014-02-18.1-1_ar71xx.ipk
+
 lua_5.1.5-1_ar71xx.ipk
+
 luci-app-bmx6_2_ar71xx.ipk
+
 luci-i18n-english_trunk+svn9220-1_ar71xx.ipk
+
 luci-lib-core_trunk+svn9220-1_ar71xx.ipk
+
 luci-lib-ipkg_trunk+svn9220-1_ar71xx.ipk
+
 luci-lib-lmo_trunk+svn9220-1_ar71xx.ipk
+
 luci-lib-nixio_trunk+svn9220-1_ar71xx.ipk
+
 luci-lib-sys_trunk+svn9220-1_ar71xx.ipk
+
 luci-lib-web_trunk+svn9220-1_ar71xx.ipk
+
 luci-mod-admin-core_trunk+svn9220-1_ar71xx.ipk
+
 luci-mod-admin-full_trunk+svn9220-1_ar71xx.ipk
+
 luci-proto-core_trunk+svn9220-1_ar71xx.ipk
+
 luci-sgi-cgi_trunk+svn9220-1_ar71xx.ipk
+
 luci-theme-base_trunk+svn9220-1_ar71xx.ipk
+
 luci-theme-openwrt_trunk+svn9220-1_ar71xx.ipk
+
 uhttpd_2013-11-21-cd66639800ee2882a0867ec54868502eb9b893d8_ar71xx.ipk
 
 Also download tc package in case you were not able to select during compilation.
 
 cd ~/offline-packages
+
 scp ./*.ipk root@192.168.1.1:/tmp/offline-packages
 
 On OpenWRT:
+
 cd /tmp/offline-packages
+
 opkg install ./*.ipk
 
 If there is space issue in installing packages (/overlay is full) you will have clear configuration data first.
@@ -295,11 +342,11 @@ mtd -r erase rootfs_data
 
 Device will reboot with factory settings, you will have to login using telnet and reset the password. But all the packages from last sys upgrade will be there.
 
-
 Later packages can be installed one by one or few at a time. You are most likely to get space issues on WR740N. Enable commands are similar
 
 
-Configuring TP-LINK WR1043ND v2.1 as OpenFlow switch on OpenWRT 
+12-Configuring TP-LINK WR1043ND v2.1 as OpenFlow switch on OpenWRT 
+----------------------------------------------------------
 In my other post I provided details of compiling custom firmware for TP-LINK WR1043ND v2.1 to configure it as openflow enabled switch. In this post I detail the complete configurations to enable it as openflow enabled switch.
 
 In my next post I will detail another configuration set along with openvswitch configuration details.

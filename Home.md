@@ -1,4 +1,4 @@
-Welcome to the OpenFlow-for-OpenWRT-(OpenFlow-wireless-network)- wiki!
+Welcome to the OpenFlow for OpenWRT (OpenFlow wireless network)- wiki!
 ----------------------------------------------------------------------
 OpenFlow for OpenWRT
 

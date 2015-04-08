@@ -353,16 +353,19 @@ In my next post I will detail another configuration set along with OpenVSwitch c
 
 vim /etc/config/network
 -----------------------
-config interface 'loopback'                    
+config interface 'loopback'
+                    
         option ifname 'lo'         
         option proto 'static'         
         option ipaddr '127.0.0.1'              
         option netmask '255.0.0.0'             
                                       
-config globals 'globals'                       
+config globals 'globals'
+                       
         option ula_prefix 'fd0a:a4f6:d19c::/48' 
                                       
-config interface 'lan'         
+config interface 'lan'  
+       
         option ifname 'eth1'       
         option force_link '1'         
         option type 'bridge'          
@@ -371,67 +374,81 @@ config interface 'lan'
         option netmask '255.255.255.0' 
         option ip6assign '60'     
                                   
-config interface                
+config interface   
+             
         option ifname 'eth1.1'    
         option proto 'static'    
                                
-config interface                 
+config interface 
+                
         option ifname 'eth1.2'    
         option proto 'static'    
                                   
-config interface                 
+config interface   
+              
         option ifname 'eth1.3'   
         option proto 'static'    
                                   
-config interface                 
+config interface
+                 
         option ifname 'eth1.4'    
         option proto 'static'    
                                  
-config interface                 
+config interface 
+                
         option ifname 'eth1.5'    
         option proto 'static'    
                                   
-config interface 'wan6'          
+config interface 'wan6'  
+        
         option ifname 'eth0'     
         option proto 'dhcpv6'    
                                   
-config switch_vlan               
+config switch_vlan   
+            
         option device 'switch0'   
         option vlan '1'          
         option ports '0 1 2 3 4' 
                                   
-config switch_vlan                 
+config switch_vlan  
+               
         option device 'switch0'     
         option vlan '2'             
         option ports '5 6'
                                       
-config switch                         
+config switch   
+                      
         option name 'rtl8366rb'       
         option reset '1'              
         option enable_vlan '1'        
         option enable_learning '0' 
                                   
-config switch_vlan                
+config switch_vlan  
+              
         option device 'rtl8366rb' 
         option vlan '1'           
         option ports '1 5t'       
                                   
-config switch_vlan                
+config switch_vlan 
+               
         option device 'rtl8366rb' 
         option vlan '2'           
         option ports '2 5t'       
                                   
-config switch_vlan                
+config switch_vlan
+                
         option device 'rtl8366rb' 
         option vlan '3'           
         option ports '3 5t'       
                                   
-config switch_vlan                
+config switch_vlan 
+               
         option device 'rtl8366rb' 
         option vlan '4'           
         option ports '4 5t'       
                                   
-config switch_vlan                
+config switch_vlan   
+             
         option device 'rtl8366rb' 
         option vlan '5'           
         option ports '0 5t'       
@@ -477,36 +494,27 @@ config wifi-device 'radio0'
 config wifi-iface 
 
         option device 'radio0' 
-
         option network 'lan' 
-
         option mode 'ap' 
-
         option ssid 'OpenWrt' 
-
         option encryption 'psk2' 
-
         option key '123*QWE123*QWE' 
 
 
 config wifi-iface 
 
         option device 'radio0' 
-
         option network 'wan' 
-
         option mode 'ap' 
-
         option ssid 'OpenWrt-111-wan' 
-
         option encryption 'psk2' 
-
         option key '123*QWE123*QWE' 
 
 
 vim /etc/config/firewall
 ------------------------
-config defaults                                                     
+config defaults  
+                                                   
         option syn_flood        1                                   
         option input            ACCEPT                              
         option output           ACCEPT                              

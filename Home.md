@@ -447,7 +447,7 @@ config interface 'wan'
  
 
 vim /etc/config/openflow
-
+-------------------------
 config 'ofswitch' 
         option 'dp' 'dp0' 
         option 'dpid' '000000000001' 
@@ -457,7 +457,7 @@ config 'ofswitch'
 
 
 vim /etc/config/wireless
-
+------------------------
 config wifi-device 'radio0' 
         option type 'mac80211' 
         option channel '11' 
@@ -492,7 +492,7 @@ config wifi-iface
 
 
 vim /etc/config/firewall
-
+------------------------
 config defaults                                                     
         option syn_flood        1                                   
         option input            ACCEPT                              
@@ -500,6 +500,7 @@ config defaults
         option forward          ACCEPT   
 
 Reboot the router or restart network services after changing the configurations.
+Then the wireless light should be Blinking and you can see the SSID of the wireless interface on your wireless devices (i.e. Laptop, mobile)
 
 References:
 -------------

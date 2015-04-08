@@ -7,24 +7,31 @@ Compiling custom firmware for wireless router with OpenWRT (Barrier Breaker from
 Environment: Ubuntu 14.04 with 2.0 TB HD and 7.7 GiB RAM Intel® Core™ i7-2600K CPU @ 3.40GHz × 8  
 Hardware: TP-LINK TL-WR1043ND v2.1
 
-In this post I want to show how we can test Wireless Openflow using TP-LINK TL-WR1043ND v2.1. First of all we need to install OS (or firmware) which can run OpenFlow. So we need to generate this OS in advance  on our PC and then install it on our device. 
-We will follow the following steps to generate the firmware(OS) on our PC:
+In this post I want to show how we can test Wireless Openflow using TP-LINK TL-WR1043ND v2.1. First of all we need to install OS (or firmware) which can run OpenFlow on our device (TP-LINK TL-WR1043ND v2.1). So we need to generate this OS in advance on our PC and then install it on our device. 
 
+These steps are taken from[1].
+
+We will follow the following steps to generate the firmware(OS) on our PC:
+-------------------------------------------------------------------------
 1. Install prerequisite packages:
+---------------------------------
 sudo apt-get update
 sudo apt-get install autoconf binutils bison build-essential ccache flex gawk gettext git libncurses5-dev libssl-dev ncurses-term quilt sharutils subversion texinfo xsltproc zlib1g-dev 
 
 2. Prepare directory and download OpenWRT source
+------------------------------------------------
 mkdir ~/openwrt
 cd ~/openwrt
 svn co svn://svn.openwrt.org/openwrt/trunk/
 
 3. Update and install feeds
+---------------------------
 cd ~/openwrt/trunk
 ./scripts/feeds update -a
 ./scripts/feeds install -a
 
 4. Configure the build and verify prerequisites
+------------------------------------------------
 cd ~/openwrt/trunk
 make menuconfig
 select 'Target System': Atheros AR71xxx/Ar9xxx
@@ -34,6 +41,7 @@ make (if only OpenWRT trunk version is desired. Following steps can be finished 
 
 
 5. Prepare directory, download openflow source for openwrt and link to OpenWRT for compilation
+----------------------------------------------------------------------------------------------
 cd ~/openwrt
 --------For OpenFlow 1.0--------
 git clone git://gitosis.stanford.edu/openflow-openwrt
@@ -56,8 +64,8 @@ ln -s ~/openwrt/openflow-openwrt/openflow-1.3/files
 
 ----------------------------------------
 
-
 6. Configure the build with openflow
+-----------------------------------
 cd ~/openwrt/trunk
 make menuconfig
 
@@ -71,14 +79,15 @@ IF TC PACKAGE NOT FOUND UNDER NETWORK in MENUCONFIG:
 save and exit
 
 7. Make the final build
+-----------------------
 cd ~/openwrt/trunk
 make V=s (Here, V=s is optional and will be useful to debug in case of any error)
 
 8. Download and upload the image to router
-
+-----------------------------------------------
 Images can be found in cd ~/openwrt/trunk/bin/ar71xx/
 Something like : tl-wr1032nd v2-factory.bin
-To upload the image to your device you need to connect the device to your PC and go to the graphical page of your device. (First find the IP address of your device using command “route -n” . The IP address of your device is the Gateway IP address e.g. 192.168.0.1. Type the IP address in your browser. You will ask for the user and password. The user and password of your device is at the back of your device. Which is mostly “admin” for both of them.)
+To upload the image to your device you need to connect the device to your PC and go to the graphical page of your device. (First find the IP address of your device using command “route -n”. The IP address of your device is the Gateway IP address e.g. 192.168.0.1. Type the IP address in your browser. You will ask for the user and password. The user and password of your device is at the back of your device. Which is mostly “admin” for both of them.)
 After going to the router page you should see a panel on lefthand side.  Open the system Tools on the left panel of the page and choose Firmware Upgrade. 
 Then browse your file : ~/openwrt/trunk/bin/ar71xx/tl-wr1032nd v2-factory.bin
 and press upgrade to install Openwrt firmware on your device. 
@@ -383,9 +392,10 @@ config defaults
 
 Reboot the router or restart network services after changing the configurations.
 
-references:
-http://vishalshahane.blogspot.com.au/2014/04/compiling-custom-firmware-for-wireless.html
-http://vishalshahane.blogspot.com.au/2014/04/configuring-tp-link-wr1043nd-v21-as.html
-https://www.youtube.com/watch?v=Bcu90aQGvqk
-http://archive.openflow.org/wk/index.php/Pantou_:_OpenFlow_1.0_for_OpenWRT
+References:
+-------------
+[1]http://vishalshahane.blogspot.com.au/2014/04/compiling-custom-firmware-for-wireless.html
+[2]http://vishalshahane.blogspot.com.au/2014/04/configuring-tp-link-wr1043nd-v21-as.html
+[3]https://www.youtube.com/watch?v=Bcu90aQGvqk
+[4]http://archive.openflow.org/wk/index.php/Pantou_:_OpenFlow_1.0_for_OpenWRT
  

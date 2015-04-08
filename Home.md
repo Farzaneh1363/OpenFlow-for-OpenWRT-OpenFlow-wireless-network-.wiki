@@ -37,10 +37,11 @@ git clone git://gitosis.stanford.edu/openflow-openwrt
 cd openflow-openwrt
 git checkout -b openflow-1.0/tplink origin/openflow-1.0/tplink
 cd ~/openwrt/trunk/package/
-
 ln -s ~/openwrt/openflow-openwrt/openflow-1.0/
 cd ~/openwrt/trunk/
 ln -s ~/openwrt/openflow-openwrt/openflow-1.0/files
+
+
 ----------------------------------------
 --------For OpenFlow 1.3--------
 git clone https://github.com/CPqD/openflow-openwrt.git
@@ -48,6 +49,8 @@ cd ~/openwrt/trunk/package/
 ln -s ~/openwrt/openflow-openwrt/openflow-1.3/
 cd ~/openwrt/trunk/
 ln -s ~/openwrt/openflow-openwrt/openflow-1.3/files
+
+
 ----------------------------------------
 
 

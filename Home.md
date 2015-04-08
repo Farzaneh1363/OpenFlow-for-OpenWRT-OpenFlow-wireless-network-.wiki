@@ -442,9 +442,7 @@ config interface 'wan'
         option proto 'static'     
         option ipaddr '192.168.1.1' 
         option gateway '192.168.1.1' 
-
         option dns  '192.168.1.1'  
- 
         option netmask '255.255.255.0' 
  
 
@@ -453,13 +451,9 @@ vim /etc/config/openflow
 config 'ofswitch' 
 
         option 'dp' 'dp0' 
-
         option 'dpid' '000000000001' 
-
         option 'ofports' 'eth1.1 eth1.3 eth1.4 eth1.5 wlan0' 
-
         option 'ofctl' 'tcp:192.168.1.155:6633' 
-
         option 'mode'  'outofband' 
 
 

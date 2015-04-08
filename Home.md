@@ -442,52 +442,83 @@ config interface 'wan'
         option proto 'static'     
         option ipaddr '192.168.1.1' 
         option gateway '192.168.1.1' 
-        option dns  '192.168.1.1'   
+
+        option dns  '192.168.1.1'  
+ 
         option netmask '255.255.255.0' 
  
 
 vim /etc/config/openflow
 -------------------------
 config 'ofswitch' 
+
         option 'dp' 'dp0' 
+
         option 'dpid' '000000000001' 
+
         option 'ofports' 'eth1.1 eth1.3 eth1.4 eth1.5 wlan0' 
+
         option 'ofctl' 'tcp:192.168.1.155:6633' 
+
         option 'mode'  'outofband' 
 
 
 vim /etc/config/wireless
 ------------------------
 config wifi-device 'radio0' 
+
         option type 'mac80211' 
+
         option channel '11' 
+
         option hwmode '11g' 
+
         option path 'platform/qca955x_wmac' 
+
         list ht_capab 'LDPC' 
+
         list ht_capab 'SHORT-GI-20' 
+
         list ht_capab 'SHORT-GI-40' 
+
         list ht_capab 'TX-STBC' 
+
         list ht_capab 'RX-STBC1' 
+
         list ht_capab 'DSSS_CCK-40' 
+
         option htmode 'HT20' 
+
         option disabled '0' 
 
 
 config wifi-iface 
+
         option device 'radio0' 
+
         option network 'lan' 
+
         option mode 'ap' 
+
         option ssid 'OpenWrt' 
+
         option encryption 'psk2' 
+
         option key '123*QWE123*QWE' 
 
 
 config wifi-iface 
+
         option device 'radio0' 
+
         option network 'wan' 
+
         option mode 'ap' 
+
         option ssid 'OpenWrt-111-wan' 
+
         option encryption 'psk2' 
+
         option key '123*QWE123*QWE' 
 
 

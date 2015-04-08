@@ -16,18 +16,23 @@ We will follow the following steps to generate the firmware(OS) on our PC:
 1. Install prerequisite packages:
 ---------------------------------
 sudo apt-get update
+
 sudo apt-get install autoconf binutils bison build-essential ccache flex gawk gettext git libncurses5-dev libssl-dev ncurses-term quilt sharutils subversion texinfo xsltproc zlib1g-dev 
 
 2. Prepare directory and download OpenWRT source
 ------------------------------------------------
 mkdir ~/openwrt
+
 cd ~/openwrt
+
 svn co svn://svn.openwrt.org/openwrt/trunk/
 
 3. Update and install feeds
 ---------------------------
 cd ~/openwrt/trunk
+
 ./scripts/feeds update -a
+
 ./scripts/feeds install -a
 
 4. Configure the build and verify prerequisites

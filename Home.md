@@ -38,32 +38,48 @@ cd ~/openwrt/trunk
 4. Configure the build and verify prerequisites
 ------------------------------------------------
 cd ~/openwrt/trunk
-make menuconfig
-select 'Target System': Atheros AR71xxx/Ar9xxx
-select 'Target Profile': TP-LINK TL-WR1043ND
-make prereq
-make (if only OpenWRT trunk version is desired. Following steps can be finished to include Openflow package, but running make at this point won't hurt and first compilation takes long time, but second time it will be faster)
 
+make menuconfig
+
+select 'Target System': Atheros AR71xxx/Ar9xxx
+
+select 'Target Profile': TP-LINK TL-WR1043ND
+
+make prereq
+
+make (if only OpenWRT trunk version is desired. Following steps can be finished to include Openflow package, but running make at this point won't hurt and first compilation takes long time, but second time it will be faster)
 
 5. Prepare directory, download openflow source for openwrt and link to OpenWRT for compilation
 ----------------------------------------------------------------------------------------------
 cd ~/openwrt
---------For OpenFlow 1.0--------
-git clone git://gitosis.stanford.edu/openflow-openwrt
-cd openflow-openwrt
-git checkout -b openflow-1.0/tplink origin/openflow-1.0/tplink
-cd ~/openwrt/trunk/package/
-ln -s ~/openwrt/openflow-openwrt/openflow-1.0/
-cd ~/openwrt/trunk/
-ln -s ~/openwrt/openflow-openwrt/openflow-1.0/files
 
+--------For OpenFlow 1.0--------
+
+git clone git://gitosis.stanford.edu/openflow-openwrt
+
+cd openflow-openwrt
+
+git checkout -b openflow-1.0/tplink origin/openflow-1.0/tplink
+
+cd ~/openwrt/trunk/package/
+
+ln -s ~/openwrt/openflow-openwrt/openflow-1.0/
+
+cd ~/openwrt/trunk/
+
+ln -s ~/openwrt/openflow-openwrt/openflow-1.0/files
 
 ----------------------------------------
 --------For OpenFlow 1.3--------
+
 git clone https://github.com/CPqD/openflow-openwrt.git
+
 cd ~/openwrt/trunk/package/
+
 ln -s ~/openwrt/openflow-openwrt/openflow-1.3/
+
 cd ~/openwrt/trunk/
+
 ln -s ~/openwrt/openflow-openwrt/openflow-1.3/files
 
 
@@ -72,32 +88,52 @@ ln -s ~/openwrt/openflow-openwrt/openflow-1.3/files
 6. Configure the build with openflow
 -----------------------------------
 cd ~/openwrt/trunk
+
 make menuconfig
 
 select <*> 'openflow' package under 'Network'
+
 select<*>'tc' package under 'Network'
+
 select<*>'kmod-tun' under 'Kernel Modules -> network support'
 
 IF TC PACKAGE NOT FOUND UNDER NETWORK in MENUCONFIG:
+
 - select<*>'kmod-sched-core' and 'kmod-sched' under 'Kernel Modules -> network support'
+
 - 'kmod-sched-core' is prerequisite for TC.
+
 save and exit
 
 7. Make the final build
 -----------------------
 cd ~/openwrt/trunk
+
 make V=s (Here, V=s is optional and will be useful to debug in case of any error)
 
 8. Download and upload the image to router
 -----------------------------------------------
 Images can be found in cd ~/openwrt/trunk/bin/ar71xx/
+
 Something like : tl-wr1032nd v2-factory.bin
+
 To upload the image to your device you need to connect the device to your PC and go to the graphical page of your device. (First find the IP address of your device using command “route -n”. The IP address of your device is the Gateway IP address e.g. 192.168.0.1. Type the IP address in your browser. You will ask for the user and password. The user and password of your device is at the back of your device. Which is mostly “admin” for both of them.)
-After going to the router page you should see a panel on lefthand side.  Open the system Tools on the left panel of the page and choose Firmware Upgrade. 
+
+After going to the router page you should see a panel on left hand side.  
+
+Open the system Tools on the left panel of the page and choose Firmware Upgrade.
+ 
 Then browse your file : ~/openwrt/trunk/bin/ar71xx/tl-wr1032nd v2-factory.bin
+
 and press upgrade to install Openwrt firmware on your device. 
 
-9. I used factory image from trunk mentioned above. If it was new install there won't be password set and you can use Telnet for the first time to login and set password.(telnet 192.168.1.1 and the use “passwd” command to set password on your device. However, the next time you want to login to your device you net ssh to your device.e.g. ssh root@192.168.1.1) If you upgraded from previous version of OpenWRT, password will be same.
+9. Connection to the OpenFlow Switch
+-------------------------------------
+I used factory image from trunk mentioned above. If it was new install there won't be password set and you can use Telnet for the first time to login and then you can set password.
+
+(telnet 192.168.1.1 and the use “passwd” command to set password on your device. However, the next time you want to login to your device you net ssh to your device.e.g. "ssh root@192.168.1.1").
+
+If you upgraded from previous version of OpenWRT, password will be same.
 Below is login message at first login after uploading factory image.
 
 System:~$ telnet 192.168.1.1 

@@ -137,33 +137,50 @@ If you upgraded from previous version of OpenWRT, password will be same.
 Below is login message at first login after uploading factory image.
 
 System:~$ telnet 192.168.1.1 
+
 Trying 192.168.1.1... 
+
 Connected to 192.168.1.1. 
+
 Escape character is '^]'. 
+
  === IMPORTANT ============================ 
+
   Use 'passwd' to set your login password 
+
   this will disable telnet and enable SSH 
+
  ------------------------------------------ 
+
 BusyBox v1.22.1 (2015-02-27 16:47:45 AEST) built-in shell (ash) 
+
 Enter 'help' for a list of built-in commands. 
+
   _______                     ________        __ 
  |       |.-----.-----.-----.|  |  |  |.----.|  |_ 
  |   -   ||  _  |  -__|     ||  |  |  ||   _||   _| 
  |_______||   __|_____|__|__||________||__|  |____| 
           |__| W I R E L E S S   F R E E D O M 
+
  ----------------------------------------------------- 
+
  CHAOS CALMER (Bleeding Edge, r44549) 
+
  ----------------------------------------------------- 
+
   * 1 1/2 oz Gin            Shake with a glassful 
   * 1/4 oz Triple Sec       of broken ice and pour 
   * 3/4 oz Lime Juice       unstrained into a goblet. 
   * 1 1/2 oz Orange Juice 
   * 1 tsp. Grenadine Syrup 
  ----------------------------------------------------- 
-root@OpenWrt:/# 
-You can change the password after your first login by typing “passwd”. So in later refrences use “ssh root@192.168.1.1”.
 
-10. Later upgrade the factory image with squashfs-sysupgrade.bin , which was generated with your custom compilation.
+root@OpenWrt:/# 
+
+10. Upgrade the system 
+----------------------
+
+ Later upgrade the factory image with squashfs-sysupgrade.bin , which was generated with your custom compilation.
 
 From your machine:
 scp openwrt-ar71xx-generic-tl-wr1043nd-v2-squashfs-sysupgrade.bin root@192.168.1.1:/tmp

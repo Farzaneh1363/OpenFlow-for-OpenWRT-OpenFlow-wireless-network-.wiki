@@ -436,15 +436,15 @@ config switch_vlan
         option vlan '5'           
         option ports '0 5t'       
                                   
-config interface 'wan'            
+config interface 'wan' 
+           
         option ifname 'eth0'      
         option type 'bridge'      
         option proto 'static'     
         option ipaddr '192.168.1.1' 
         option gateway '192.168.1.1' 
-        option dns  '192.168.1.1'  
+        option dns  '192.168.1.1'
         option netmask '255.255.255.0' 
- 
 
 vim /etc/config/openflow
 -------------------------
@@ -462,29 +462,17 @@ vim /etc/config/wireless
 config wifi-device 'radio0' 
 
         option type 'mac80211' 
-
         option channel '11' 
-
         option hwmode '11g' 
-
         option path 'platform/qca955x_wmac' 
-
         list ht_capab 'LDPC' 
-
         list ht_capab 'SHORT-GI-20' 
-
         list ht_capab 'SHORT-GI-40' 
-
         list ht_capab 'TX-STBC' 
-
         list ht_capab 'RX-STBC1' 
-
         list ht_capab 'DSSS_CCK-40' 
-
         option htmode 'HT20' 
-
         option disabled '0' 
-
 
 config wifi-iface 
 

@@ -372,106 +372,85 @@ config interface 'lan'
         option proto 'static'      
         option ipaddr '192.168.1.2'   
         option netmask '255.255.255.0' 
-        option ip6assign '60'     
-                                  
-config interface   
+        option ip6assign '60'   
+  
+config switch  
+                       
+        option name 'rtl8366rb'       
+        option reset '1'                       
+        option enable_vlan '1'     
+        option enable_learning '0'    
+                                               
+config switch_vlan 
+                
+        option device 'rtl8366rb'     
+        option vlan '1'                        
+        option ports '1 5t'        
+                                      
+config switch_vlan  
              
-        option ifname 'eth1.1'    
-        option proto 'static'    
-                               
+        option device 'rtl8366rb'  
+        option vlan '2'               
+        option ports '2 5t'      
+                                   
+config switch_vlan 
+                   
+        option device 'rtl8366rb'
+        option vlan '3'           
+        option ports '3 5t'      
+                                 
+config switch_vlan 
+               
+        option device 'rtl8366rb'
+        option vlan '4'          
+        option ports '4 5t'       
+                                 
+config switch_vlan 
+              
+        option device 'rtl8366rb'
+        option vlan '5'          
+        option ports '0 5t'      
+                                 
 config interface 
                 
-        option ifname 'eth1.2'    
-        option proto 'static'    
-                                  
-config interface   
-              
-        option ifname 'eth1.3'   
-        option proto 'static'    
-                                  
-config interface
-                 
-        option ifname 'eth1.4'    
+        option ifname 'eth0.1'   
         option proto 'static'    
                                  
 config interface 
                 
-        option ifname 'eth1.5'    
+        option ifname 'eth0.2'   
         option proto 'static'    
-                                  
-config interface 'wan6'  
-        
-        option ifname 'eth0'     
-        option proto 'dhcpv6'    
-                                  
-config switch_vlan   
-            
-        option device 'switch0'   
-        option vlan '1'          
-        option ports '0 1 2 3 4' 
-                                  
-config switch_vlan  
-               
-        option device 'switch0'     
-        option vlan '2'             
-        option ports '5 6'
-                                      
-config switch   
-                      
-        option name 'rtl8366rb'       
-        option reset '1'              
-        option enable_vlan '1'        
-        option enable_learning '0' 
-                                  
-config switch_vlan  
+                                 
+config interface   
               
-        option device 'rtl8366rb' 
-        option vlan '1'           
-        option ports '1 5t'       
-                                  
-config switch_vlan 
-               
-        option device 'rtl8366rb' 
-        option vlan '2'           
-        option ports '2 5t'       
-                                  
-config switch_vlan
-                
-        option device 'rtl8366rb' 
-        option vlan '3'           
-        option ports '3 5t'       
-                                  
-config switch_vlan 
-               
-        option device 'rtl8366rb' 
-        option vlan '4'           
-        option ports '4 5t'       
-                                  
-config switch_vlan   
-             
-        option device 'rtl8366rb' 
-        option vlan '5'           
-        option ports '0 5t'       
-                                  
-config interface 'wan' 
-           
-        option ifname 'eth0'      
-        option type 'bridge'      
-        option proto 'static'     
-        option ipaddr '192.168.1.1' 
-        option gateway '192.168.1.1' 
-        option dns  '192.168.1.1'
-        option netmask '255.255.255.0' 
+        option ifname 'eth0.3'
+        option proto 'static'    
+                                 
+config interface  
+            
+        option ifname 'eth0.4'   
+        option proto 'static' 
+                                   
+config interface 'wan'  
+            
+        option ifname 'eth0'     
+        option proto 'static'         
+        option ipaddr '192.168.2.1' 
+        option gateway '192.168.1.1'
+        option dns  '192.168.1.1'                                              
+        option netmask '255.255.255.0'                                         
+        option type 'bridge'                                                   
+                                                                 
 
 vim /etc/config/openflow
 -------------------------
 config 'ofswitch' 
 
-        option 'dp' 'dp0' 
-        option 'dpid' '000000000001' 
-        option 'ofports' 'eth1.1 eth1.3 eth1.4 eth1.5 wlan0' 
-        option 'ofctl' 'tcp:192.168.1.155:6633' 
-        option 'mode'  'outofband' 
+        option 'dp' 'dp0'
+        option 'dpid' '000000000001'
+        option 'ofports' 'eth0.1 eth0.2 eth0.3 eth0.4 wlan0'
+        option 'ofctl' 'tcp:192.168.1.101:6633'
+        option 'mode'  'outofband'
 
 
 vim /etc/config/wireless
@@ -491,17 +470,17 @@ config wifi-device 'radio0'
         option htmode 'HT20' 
         option disabled '0' 
 
-config wifi-iface 
+config wifi-iface 'wlan0'
 
         option device 'radio0' 
         option network 'lan' 
         option mode 'ap' 
-        option ssid 'OpenWrt' 
+        option ssid 'OpenFlow-111-lan'
         option encryption 'psk2' 
         option key '123*QWE123*QWE' 
 
 
-config wifi-iface 
+config wifi-iface 'wlan1'
 
         option device 'radio0' 
         option network 'wan' 

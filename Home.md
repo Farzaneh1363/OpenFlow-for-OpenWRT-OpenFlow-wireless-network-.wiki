@@ -240,11 +240,11 @@ https://downloads.openwrt.org/snapshots/trunk/ar71xx/
 
 Look for something like “tc_3.19.0-1_ar71xx.ipk” then:
 
-On desktop- scp ./tc_3.11.0-1_ar71xx.ipk root@192.168.1.1:/tmp/offline-packages
+On desktop- scp ./tc_3.19.0-1_ar71xx.ipk root@192.168.1.1:/tmp/offline-packages
 
-On router- opkg install ./tc_3.11.0-1_ar71xx.ipk
+On router- opkg install ./tc_3.19.0-1_ar71xx.ipk
 
-Create link for TC as follows, it's needed because openflow package won't start without TC.
+Create link for TC as follows, it's needed because OpenFlow package won't start without TC.
 
 cd /sbin
 
@@ -256,7 +256,7 @@ cd /etc
 
 ln -s /lib/functions.sh
 
-Reboot the router to verify if openflow running normally. It should be running ofprotocol and ofdatapath processes.
+Reboot the router to verify if OpenFlow running normally. It should be running ofprotocol and ofdatapath processes.
 
 To check: ps | grep of
 

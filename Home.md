@@ -413,22 +413,22 @@ config switch_vlan
                                  
 config interface 
                 
-        option ifname 'eth0.1'   
+        option ifname 'eth1.1'   
         option proto 'static'    
                                  
 config interface 
                 
-        option ifname 'eth0.2'   
+        option ifname 'eth1.2'   
         option proto 'static'    
                                  
 config interface   
               
-        option ifname 'eth0.3'
+        option ifname 'eth1.3'
         option proto 'static'    
                                  
 config interface  
             
-        option ifname 'eth0.4'   
+        option ifname 'eth1.4'   
         option proto 'static' 
                                    
 config interface 'wan'  
@@ -448,7 +448,7 @@ config 'ofswitch'
 
         option 'dp' 'dp0'
         option 'dpid' '000000000001'
-        option 'ofports' 'eth0.1 eth0.2 eth0.3 eth0.4 wlan0'
+        option 'ofports' 'eth1.1 eth1.2 eth1.3 eth1.4 wlan0'
         option 'ofctl' 'tcp:192.168.1.101:6633'
         option 'mode'  'outofband'
 
@@ -511,4 +511,6 @@ References:
 [3]https://www.youtube.com/watch?v=Bcu90aQGvqk
 
 [4]http://archive.openflow.org/wk/index.php/Pantou_:_OpenFlow_1.0_for_OpenWRT
+
+[5]https://kaarthek.wordpress.com/2014/02/03/creating-an-openflow-enabled-wireless-router-step-4/
  

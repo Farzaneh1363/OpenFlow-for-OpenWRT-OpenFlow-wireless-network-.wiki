@@ -187,10 +187,10 @@ Below is login message at first login after uploading factory image.
  Later upgrade the factory image with squashfs-sysupgrade.bin , which was generated with your custom compilation.
 
 From your machine:
-    scp openwrt-ar71xx-generic-tl-wr1043nd-v2-squashfs-sysupgrade.bin root@192.168.1.1:/tmp
+        scp openwrt-ar71xx-generic-tl-wr1043nd-v2-squashfs-sysupgrade.bin root@192.168.1.1:/tmp
 
 On OpenWRT router:
-    sysupgrade -v openwrt-ar71xx-generic-tl-wr1043nd-v2-squashfs-sysupgrade.bin
+        sysupgrade -v openwrt-ar71xx-generic-tl-wr1043nd-v2-squashfs-sysupgrade.bin
 
 You can notice below, now latest version of Bleeding Edge is installed:
 

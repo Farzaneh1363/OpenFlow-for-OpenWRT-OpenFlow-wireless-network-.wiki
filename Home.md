@@ -443,9 +443,11 @@ In my next post I will detail another configuration set along with OpenVSwitch c
         option netmask '255.255.255.0'                                         
         option type 'bridge'                                                   
                                                                  
+-----------------------
 
     vim /etc/config/openflow
 -------------------------
+
     config 'ofswitch' 
 
             option 'dp' 'dp0'
@@ -455,8 +457,11 @@ In my next post I will detail another configuration set along with OpenVSwitch c
             option 'mode'  'outofband'
 
 
+-----------------------
+
     vim /etc/config/wireless
 ------------------------
+
     config wifi-device 'radio0' 
 
             option type 'mac80211' 
@@ -491,9 +496,11 @@ In my next post I will detail another configuration set along with OpenVSwitch c
             option encryption 'psk2' 
             option key '123*QWE123*QWE' 
 
+-----------------------
 
     vim /etc/config/firewall
 ------------------------
+
     config defaults  
                                                    
             option syn_flood        1                                   

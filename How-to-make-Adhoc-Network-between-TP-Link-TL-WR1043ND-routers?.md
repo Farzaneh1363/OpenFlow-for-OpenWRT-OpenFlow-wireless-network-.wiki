@@ -112,3 +112,11 @@ If you finished your work with configuration (https://github.com/Farzaneh1363/Op
     64 bytes from 172.16.0.200: seq=33 ttl=64 time=1.181 ms
 
 The Credit of this work goes back to Steve Glass. 
+
+
+###NOte : 
+To connect laptop to the router we need to manipulate the wlan0 of the laptop, but we need the root access. 
+This website helped us to login to the root:
+http://blogs.niteshapte.com/2014-04-18-how-to-enable-root-login-in-ubuntu-14-04.htm
+
+After rebooting the system we can login to the root and change the configuration of the wireless interface from automatic to manual and set the static IP address for it. Thereafter, laptop and router can see each other. 

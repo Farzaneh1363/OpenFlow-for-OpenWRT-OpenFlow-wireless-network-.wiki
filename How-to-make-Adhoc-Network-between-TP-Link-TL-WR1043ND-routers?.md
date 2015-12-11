@@ -114,7 +114,7 @@ If you finished your work with configuration (https://github.com/Farzaneh1363/Op
 The Credit of this work goes back to Steve Glass. 
 
 
-###NOte : 
+###NOTE : 
 To connect laptop to the router we need to manipulate the wlan0 of the laptop, but we need the root access. 
 This website helped us to login to the root:
 http://blogs.niteshapte.com/2014-04-18-how-to-enable-root-login-in-ubuntu-14-04.htm

@@ -104,11 +104,11 @@ If you finished your work with configuration (https://github.com/Farzaneh1363/Op
 
 ##Step8 : Finally one of the router ping the other one
 
-root@OpenWrt-201:~# ping 172.16.0.200
-PING 172.16.0.200 (172.16.0.200): 56 data bytes
-64 bytes from 172.16.0.200: seq=30 ttl=64 time=2.768 ms
-64 bytes from 172.16.0.200: seq=31 ttl=64 time=1.174 ms
-64 bytes from 172.16.0.200: seq=32 ttl=64 time=1.172 ms
-64 bytes from 172.16.0.200: seq=33 ttl=64 time=1.181 ms
+    root@OpenWrt-201:~# ping 172.16.0.200
+    PING 172.16.0.200 (172.16.0.200): 56 data bytes
+    64 bytes from 172.16.0.200: seq=30 ttl=64 time=2.768 ms
+    64 bytes from 172.16.0.200: seq=31 ttl=64 time=1.174 ms
+    64 bytes from 172.16.0.200: seq=32 ttl=64 time=1.172 ms
+    64 bytes from 172.16.0.200: seq=33 ttl=64 time=1.181 ms
 
 The Credit of this work goes back to Steve Glass. 

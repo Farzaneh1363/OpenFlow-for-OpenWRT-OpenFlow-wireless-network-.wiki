@@ -1,6 +1,7 @@
    
+https://github.com/Farzaneh1363/Internet-connection-sharing 
 
-https://github.com/Farzaneh1363/Internet-connection-sharing sysctl net.ipv4.ip_forward
+    sysctl net.ipv4.ip_forward
 
     sudo sysctl net.ipv4.ip_forward=1
 

@@ -1,6 +1,12 @@
    
 https://github.com/Farzaneh1363/Internet-connection-sharing 
 
+First you need to add gateway on your Router to the local IP addresss of the laptop  like 
+
+    route add default gateway 192.168.1.2
+
+and then Run these commands on your laptop 
+
     sysctl net.ipv4.ip_forward
 
     sudo sysctl net.ipv4.ip_forward=1
